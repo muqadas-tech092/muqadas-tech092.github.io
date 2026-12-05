@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muqadas-tech092.github.io/sitemap_index.xml

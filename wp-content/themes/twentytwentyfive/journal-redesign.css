@@ -30,9 +30,12 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.12}
 
 /* ---------- Header ---------- */
 header.wp-block-template-part{
-  background:rgba(245,245,243,.82)!important;
-  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  background:transparent!important;
   border-bottom:1px solid rgba(23,23,23,.07)!important}
+/* blur lives on a pseudo-element so it does not trap the fixed mobile menu overlay */
+header.wp-block-template-part::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(245,245,243,.82);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
 .wp-block-navigation a.wp-block-navigation-item__content{
   font-family:var(--j-head);font-weight:500;padding:.45rem .9rem;border-radius:999px;
   text-decoration:none!important;transition:background .2s,color .2s}

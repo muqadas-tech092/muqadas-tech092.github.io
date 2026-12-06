@@ -1,0 +1,181 @@
+/* Muqadas's Digital Journal — redesign layer: new fonts + eye-catching layout.
+   Colours and content are unchanged (cream #F5F5F3, charcoal #171717, orange #F07824). */
+
+:root{
+  --j-orange:#F07824;
+  --j-orange-soft:#FDEBDD;
+  --j-ink:#171717;
+  --j-cream:#F5F5F3;
+  --j-line:#E4E4E0;
+  --j-radius:22px;
+  --j-shadow:0 18px 40px -18px rgba(23,23,23,.28);
+  --j-head:"Poppins","Manrope",system-ui,sans-serif;
+  --j-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* ---------- Fonts ---------- */
+html{scroll-behavior:smooth}
+body{font-family:var(--j-body)!important;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 500px at 105% -5%,rgba(240,120,36,.14),transparent 60%),
+    radial-gradient(700px 420px at -10% 8%,rgba(240,120,36,.08),transparent 60%),
+    var(--j-cream)}
+h1,h2,h3,h4,h5,h6,
+.wp-block-heading,.wp-block-post-title,.wp-block-site-title,.wp-block-post-title a,
+.wp-block-site-title a,.wp-element-button,.wp-block-button__link,.eyebrow{
+  font-family:var(--j-head)!important}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.12}
+.wp-block-site-title{font-weight:700!important}
+.wp-block-site-title a{text-decoration:none!important}
+
+/* ---------- Header ---------- */
+header.wp-block-template-part{
+  background:rgba(245,245,243,.82)!important;
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid rgba(23,23,23,.07)!important}
+.wp-block-navigation a.wp-block-navigation-item__content{
+  font-family:var(--j-head);font-weight:500;padding:.45rem .9rem;border-radius:999px;
+  text-decoration:none!important;transition:background .2s,color .2s}
+.wp-block-navigation a.wp-block-navigation-item__content:hover,
+.wp-block-navigation .current-menu-item>a{background:var(--j-orange-soft);color:var(--j-orange)!important}
+
+/* ---------- Eyebrow chips ---------- */
+.eyebrow{display:inline-flex!important;align-items:center;gap:.5rem;
+  background:var(--j-orange-soft);color:#C4570F!important;
+  font-size:.74rem!important;font-weight:600;letter-spacing:.14em!important;text-transform:uppercase;
+  padding:.45rem .95rem;border-radius:999px;margin-bottom:1rem!important}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--j-orange)}
+
+/* ---------- Hero ---------- */
+.home main>.wp-block-group:first-child{position:relative;overflow:hidden}
+.home main>.wp-block-group:first-child h1{
+  font-weight:800!important;font-size:clamp(2.4rem,5.6vw,4.4rem)!important;line-height:1.04!important;
+  color:var(--j-ink)!important}
+.home main>.wp-block-group:first-child .wp-block-image{position:relative;transform:rotate(2.2deg);transition:transform .4s ease}
+.home main>.wp-block-group:first-child .wp-block-image:hover{transform:rotate(0)}
+.home main>.wp-block-group:first-child .wp-block-image::before{
+  content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:30px;
+  background:var(--j-orange);opacity:.9;z-index:0}
+.home main>.wp-block-group:first-child .wp-block-image img{
+  position:relative;z-index:1;border-radius:28px!important;border:0!important;box-shadow:var(--j-shadow)}
+
+/* ---------- Buttons ---------- */
+.wp-block-button__link,.wp-element-button{
+  border-radius:999px!important;font-weight:600;padding:.95rem 1.7rem!important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s}
+.wp-block-button:not(.is-style-outline) .wp-block-button__link{
+  background:var(--j-orange)!important;color:#fff!important;border:0!important;
+  box-shadow:0 12px 24px -10px rgba(240,120,36,.7)}
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:hover{transform:translateY(-3px);box-shadow:0 18px 28px -10px rgba(240,120,36,.8)}
+.wp-block-button.is-style-outline .wp-block-button__link{
+  background:transparent!important;color:var(--j-ink)!important;border:2px solid var(--j-ink)!important}
+.wp-block-button.is-style-outline .wp-block-button__link:hover{background:var(--j-ink)!important;color:#fff!important;transform:translateY(-3px)}
+
+/* ---------- Section headings with accent bar ---------- */
+main h2.wp-block-heading{font-weight:800!important;position:relative;padding-bottom:.9rem}
+main h2.wp-block-heading::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:5px;background:var(--j-orange)}
+
+/* ---------- Featured article: dark spotlight card ---------- */
+.home main>.wp-block-group.has-accent-5-background-color{
+  background:transparent!important;padding-top:var(--wp--preset--spacing--60)!important}
+.home .wp-block-post-template:not(.is-layout-grid)>li{
+  background:var(--j-ink);color:#fff;border-radius:32px;overflow:hidden;
+  padding:clamp(1.25rem,3vw,2.25rem);box-shadow:var(--j-shadow);position:relative}
+.home .wp-block-post-template:not(.is-layout-grid)>li::after{
+  content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,120,36,.55),transparent 70%);pointer-events:none}
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-title a,
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-excerpt,
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-excerpt p{color:#fff!important}
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-date,
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-date time{color:#C9C9C4!important}
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-read-more{
+  color:#fff!important;background:var(--j-orange);padding:.8rem 1.4rem;border-radius:999px;
+  text-decoration:none!important;font-family:var(--j-head);font-weight:600;display:inline-block;margin-top:.5rem}
+.home .wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-featured-image img{
+  border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* ---------- Category pills ---------- */
+.wp-block-post-terms a{
+  display:inline-block;background:var(--j-orange-soft);color:#C4570F!important;
+  font-family:var(--j-head);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.35rem .8rem;border-radius:999px;text-decoration:none!important;margin-right:.3rem}
+.wp-block-post-template:not(.is-layout-grid)>li .wp-block-post-terms a{background:rgba(240,120,36,.2);color:#FFB27A!important}
+
+/* ---------- Latest articles: lifting cards ---------- */
+.wp-block-post-template.is-layout-grid{gap:clamp(1.25rem,2.2vw,2rem)!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important}
+.wp-block-post-template.is-layout-grid>li{
+  background:#fff;border-radius:var(--j-radius);overflow:hidden;
+  box-shadow:0 2px 0 rgba(23,23,23,.04),0 14px 30px -20px rgba(23,23,23,.35);
+  border:1px solid var(--j-line);
+  transition:transform .3s ease,box-shadow .3s ease}
+.wp-block-post-template.is-layout-grid>li:hover{transform:translateY(-8px);box-shadow:var(--j-shadow)}
+.wp-block-post-template.is-layout-grid>li>.wp-block-group{gap:0!important}
+.wp-block-post-template.is-layout-grid .wp-block-post-featured-image{margin:0!important}
+.wp-block-post-template.is-layout-grid .wp-block-post-featured-image img{
+  aspect-ratio:16/10;object-fit:cover;width:100%;border-radius:0!important}
+.wp-block-post-template.is-layout-grid>li>.wp-block-group>*:not(.wp-block-post-featured-image){
+  margin-left:1.4rem!important;margin-right:1.4rem!important}
+.wp-block-post-template.is-layout-grid>li>.wp-block-group>.wp-block-group{margin-top:1.2rem!important}
+.wp-block-post-template.is-layout-grid .wp-block-post-title{
+  font-size:clamp(1.15rem,1.7vw,1.4rem)!important;font-weight:700!important;line-height:1.25;margin-top:.8rem!important}
+.wp-block-post-template.is-layout-grid .wp-block-post-excerpt{margin-top:.6rem!important;color:#4a4a4a}
+.wp-block-post-template.is-layout-grid .wp-block-read-more{
+  font-family:var(--j-head);font-weight:600;color:var(--j-orange)!important;
+  margin-top:1rem!important;margin-bottom:1.5rem!important;display:inline-block;text-decoration:none!important}
+.wp-block-read-more::after{content:" →";transition:margin .2s}
+.wp-block-read-more:hover::after{margin-left:.35rem}
+
+/* ---------- Topics: colourful feature cards ---------- */
+#topics~.wp-block-columns{gap:1.25rem!important}
+#topics~.wp-block-columns>.wp-block-column{border-top:1px solid var(--j-line)!important;
+  background:#fff;border:1px solid var(--j-line);border-radius:var(--j-radius);
+  padding:1.7rem 1.6rem 1.5rem!important;position:relative;overflow:hidden;
+  transition:transform .3s ease,box-shadow .3s ease,background .3s}
+#topics~.wp-block-columns>.wp-block-column::before{
+  content:"";position:absolute;left:0;top:0;height:5px;width:100%;
+  background:linear-gradient(90deg,var(--j-orange),#FFB27A)}
+#topics~.wp-block-columns>.wp-block-column:hover{
+  transform:translateY(-6px);box-shadow:var(--j-shadow);background:var(--j-orange-soft)}
+#topics~.wp-block-columns h3{
+  font-family:var(--j-head)!important;font-weight:700!important;font-size:1.3rem!important}
+#topics~.wp-block-columns a{
+  font-family:var(--j-head);font-weight:600;color:var(--j-orange)!important;text-decoration:none!important}
+
+/* ---------- About / footer ---------- */
+.wp-block-image.is-resized img{border-radius:var(--j-radius)}
+.footer-mark{background:var(--j-ink)!important;border-top:6px solid var(--j-orange);
+  border-radius:36px 36px 0 0;margin-top:var(--wp--preset--spacing--60)}
+.footer-mark a{text-decoration:none!important}
+.footer-mark a:hover{color:var(--j-orange)!important}
+
+/* ---------- Single posts & pages ---------- */
+.wp-block-post-content,.entry-content{font-size:1.125rem;line-height:1.85}
+.wp-block-post-content h2{font-family:var(--j-head)!important;font-weight:700;margin-top:2.4rem}
+.wp-block-post-content h3{font-family:var(--j-head)!important;font-weight:600}
+.wp-block-post-content img,.wp-block-post-featured-image img{border-radius:var(--j-radius)}
+.wp-block-post-content blockquote{border-left:5px solid var(--j-orange);background:var(--j-orange-soft);
+  padding:1rem 1.4rem;border-radius:0 var(--j-radius) var(--j-radius) 0}
+.wp-block-post-content a{color:#C4570F;text-underline-offset:3px}
+.wp-block-post-content a:hover{color:var(--j-orange)}
+
+/* ---------- Motion ---------- */
+@keyframes j-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+main>.wp-block-group{animation:j-rise .7s ease both}
+main>.wp-block-group:nth-child(2){animation-delay:.1s}
+main>.wp-block-group:nth-child(3){animation-delay:.2s}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .home main>.wp-block-group:first-child .wp-block-image{transform:none}}
+
+/* ---------- Mobile ---------- */
+@media(max-width:781px){
+  .home main>.wp-block-group:first-child .wp-block-image{transform:none;margin-top:1.5rem}
+  .home main>.wp-block-group:first-child .wp-block-image::before{inset:12px -8px -12px 8px}
+  .home .wp-block-post-template:not(.is-layout-grid)>li{border-radius:24px}
+  .footer-mark{border-radius:26px 26px 0 0}
+}
+
+/* footer links on dark */
+footer.wp-block-template-part .footer-mark a{color:#fff;font-family:var(--j-head);font-weight:500}
+footer.wp-block-template-part .footer-mark .wp-block-site-title a{color:var(--j-orange)}
